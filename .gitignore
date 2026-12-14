@@ -1,0 +1,16 @@
+# Binaries
+/go-balancer
+/bin/
+*.exe
+*.test
+*.out
+
+# Coverage
+coverage.*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
