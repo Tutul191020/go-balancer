@@ -1,0 +1,17 @@
+# go-balancer configuration
+port: 8080                    # port the load balancer listens on
+stats_port: 8081              # port for the /stats admin endpoint
+algorithm: "round-robin"      # "round-robin" or "weighted-round-robin"
+
+health_check:
+  interval_seconds: 10        # check every 10 seconds
+  timeout_seconds: 3          # fail if a backend doesn't respond in 3s
+  path: "/health"             # the endpoint to ping on each backend
+
+backends:
+  - url: "http://localhost:9001"
+    weight: 3                 # gets 3x traffic in weighted mode
+  - url: "http://localhost:9002"
+    weight: 1
+  - url: "http://localhost:9003"
+    weight: 1
